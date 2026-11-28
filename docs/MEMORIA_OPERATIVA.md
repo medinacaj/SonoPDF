@@ -25,7 +25,7 @@ Este archivo guarda **solo el estado vigente** y se reemplaza en cada tarea (D-1
 
 ## Trabajo en curso y cambios pendientes
 
-- **PR de esta sesión** (`docs/memoria-permanente-20261128`): crea `AGENTS.md` y `CLAUDE.md` y actualiza README, memoria y decisiones. Pendiente de la aprobación del propietario para fusionarlo.
+- **[PR #9](https://github.com/medinacaj/SonoPDF/pull/9)** (`docs/memoria-permanente-20261128`): crea `AGENTS.md` y `CLAUDE.md` y actualiza README, memoria y decisiones. Pendiente de la aprobación del propietario para fusionarlo.
 - **PR #8** (`docs/readme-continuidad-20261121`, abierto): su sección de continuidad del README queda integrada en el PR de esta sesión. Se propone cerrarlo sin fusionar cuando se fusione el nuevo; lo decide el propietario.
 - **Ramas remotas ya fusionadas que se pueden borrar:** `diseno-colorido`, `modo-oscuro`, `codex/fix-storage-warning-20261114`, `codex/sonopdf-browser-privacy-qa-20261115`, `codex/sonopdf-error-recovery-qa-20261115`, `chore/project-memory-sync-20261119` y `docs/decentralized-continuity-20261120`. Comprobado el 28/11: su contenido ya está en `main` (son ancestros directos o coinciden con sus commits de fusión `e8e7ffa`, `9e66eec`, `c77d22d`, `71ff7ed` y `1a5a6e4`). No contienen trabajo pendiente.
 - No hay cambios locales sin subir.
@@ -38,13 +38,13 @@ Este archivo guarda **solo el estado vigente** y se reemplaza en cada tarea (D-1
 
 ## Siguiente acción concreta
 
-1. **Propietario:** revisar y aprobar la fusión del PR de esta sesión y cerrar el PR #8.
+1. **Propietario:** revisar y aprobar la fusión del PR #9 y cerrar el PR #8.
 2. **Propietario:** en el iPhone, sin el modo silencio, abrir la web, pulsar «Probar con un ejemplo» → «Reproducir» y confirmar si suena la voz.
 3. **Agente siguiente:** con esa respuesta, actualizar la fila «Voz en iPhone». Si no suena, depurar `dist/reader-core.mjs` y `dist/app.mjs` (voces de iOS y `voiceschanged`) en una rama nueva con pruebas de regresión. Después, continuar con el primer P1 abierto del issue #2.
 
 ## Última sesión
 
-- **Fecha:** 2026-11-28 · **Agente:** Claude Code (sesión cloud) · **Rama:** `docs/memoria-permanente-20261128` · **Base:** `1e8c4da`.
+- **Fecha:** 2026-11-28 · **Agente:** Claude Code (sesión cloud) · **Rama:** `docs/memoria-permanente-20261128` · **PR:** #9 · **Base:** `1e8c4da`.
 - **Tarea:** implementar el sistema permanente de memoria y continuidad (AGENTS.md, CLAUDE.md, README, memoria y decisiones). Solo documentación; no se tocaron `dist/` ni las pruebas.
 - **Pruebas ejecutadas (todas superadas):**
   - `node --test tests/*.test.mjs` → 32 aprobadas, 0 fallidas (Node 22.23.5).
