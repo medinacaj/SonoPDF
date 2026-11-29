@@ -1,13 +1,13 @@
 # Estado GitHub automático — medinacaj/SonoPDF
 
-**Consulta UTC:** 2026-11-28 23:42:34 UTC
+**Consulta UTC:** 2026-11-29 07:03:34 UTC
 
 > Solo metadatos GitHub. CI ≠ despliegue, demo ≠ producción, N/D ≠ éxito.
 > Archivo generado: no modificar decisiones, secretos ni registros manuales.
 
 ## Rama predeterminada
 - Rama: `main`
-- SHA: `c7389e0a37c9b94c2c3f3e762147be2600f01e62`
+- SHA: `7bca74ab2186b9df4d3201b09de69f3afabca093`
 
 ## PR abiertos
 - Ninguno
@@ -16,16 +16,16 @@
 - [#2](https://github.com/medinacaj/SonoPDF/issues/2)
 
 ## Últimas ejecuciones Actions
-- [46202883442](https://github.com/medinacaj/SonoPDF/actions/runs/46202883442) pending | SHA `00eae72d0d3ee0cd494bad36e5bd3b9f5749d0e0`
-- [46202883086](https://github.com/medinacaj/SonoPDF/actions/runs/46202883086) in_progress | SHA `c7389e0a37c9b94c2c3f3e762147be2600f01e62`
-- [46202882898](https://github.com/medinacaj/SonoPDF/actions/runs/46202882898) in_progress | SHA `c7389e0a37c9b94c2c3f3e762147be2600f01e62`
-- [46178198491](https://github.com/medinacaj/SonoPDF/actions/runs/46178198491) skipped | SHA `00eae72d0d3ee0cd494bad36e5bd3b9f5749d0e0`
-- [46178198483](https://github.com/medinacaj/SonoPDF/actions/runs/46178198483) success | SHA `00eae72d0d3ee0cd494bad36e5bd3b9f5749d0e0`
-- [46176457683](https://github.com/medinacaj/SonoPDF/actions/runs/46176457683) success | SHA `9d73aaa10653ec8b8a281b71f4870016599f2baa`
-- [46146991813](https://github.com/medinacaj/SonoPDF/actions/runs/46146991813) skipped | SHA `428081b1abe2fd3f3c0383e7c32a25583a900ae3`
-- [46144459135](https://github.com/medinacaj/SonoPDF/actions/runs/46144459135) success | SHA `c5c24dccbaaaf1dcfb5b705c9f8a86da2af85aed`
-- [46144459125](https://github.com/medinacaj/SonoPDF/actions/runs/46144459125) skipped | SHA `c5c24dccbaaaf1dcfb5b705c9f8a86da2af85aed`
-- [46058452767](https://github.com/medinacaj/SonoPDF/actions/runs/46058452767) success | SHA `565a5597f645a1f7ddfc06860a2c973bfb3583dc`
+- [46236224754](https://github.com/medinacaj/SonoPDF/actions/runs/46236224754) pending | SHA `492e19260d42f1da4027818c98cb23d2ec9521e3`
+- [46236224292](https://github.com/medinacaj/SonoPDF/actions/runs/46236224292) in_progress | SHA `7bca74ab2186b9df4d3201b09de69f3afabca093`
+- [46236224281](https://github.com/medinacaj/SonoPDF/actions/runs/46236224281) waiting | SHA `7bca74ab2186b9df4d3201b09de69f3afabca093`
+- [46235208898](https://github.com/medinacaj/SonoPDF/actions/runs/46235208898) skipped | SHA `492e19260d42f1da4027818c98cb23d2ec9521e3`
+- [46235208884](https://github.com/medinacaj/SonoPDF/actions/runs/46235208884) success | SHA `492e19260d42f1da4027818c98cb23d2ec9521e3`
+- [46235196943](https://github.com/medinacaj/SonoPDF/actions/runs/46235196943) cancelled | SHA `492e19260d42f1da4027818c98cb23d2ec9521e3`
+- [46235186658](https://github.com/medinacaj/SonoPDF/actions/runs/46235186658) cancelled | SHA `e62735bc7b932c7f9f3f8d3ae65a7b19b462d7d4`
+- [46202883442](https://github.com/medinacaj/SonoPDF/actions/runs/46202883442) skipped | SHA `00eae72d0d3ee0cd494bad36e5bd3b9f5749d0e0`
+- [46202883086](https://github.com/medinacaj/SonoPDF/actions/runs/46202883086) success | SHA `c7389e0a37c9b94c2c3f3e762147be2600f01e62`
+- [46202882898](https://github.com/medinacaj/SonoPDF/actions/runs/46202882898) success | SHA `c7389e0a37c9b94c2c3f3e762147be2600f01e62`
 
 ## Estado del entorno
 - **N/D: despliegue no verificado por GitHub Actions.**
