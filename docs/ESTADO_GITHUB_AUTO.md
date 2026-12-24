@@ -1,13 +1,13 @@
 # Estado GitHub automático — medinacaj/SonoPDF
 
-**Consulta UTC:** 2026-12-23 17:38:30 UTC
+**Consulta UTC:** 2026-12-24 17:28:18 UTC
 
 > Solo metadatos GitHub. CI ≠ despliegue, demo ≠ producción, N/D ≠ éxito.
 > Archivo generado: no modificar decisiones, secretos ni registros manuales.
 
 ## Rama predeterminada
 - Rama: `main`
-- SHA: `cbdd741b8cdc9775f1d9fba81d697d41e60ced68`
+- SHA: `6c1726c588a41793058653e6953a173a5ac45179`
 
 ## PR abiertos
 - [#12](https://github.com/medinacaj/SonoPDF/pull/12) draft | SHA `614bd9811e17a4dd4015eca34898ee83870779c7`
@@ -16,7 +16,8 @@
 - [#2](https://github.com/medinacaj/SonoPDF/issues/2)
 
 ## Últimas ejecuciones Actions
-- [51396646217](https://github.com/medinacaj/SonoPDF/actions/runs/51396646217) in_progress | SHA `cbdd741b8cdc9775f1d9fba81d697d41e60ced68`
+- [51634505077](https://github.com/medinacaj/SonoPDF/actions/runs/51634505077) in_progress | SHA `6c1726c588a41793058653e6953a173a5ac45179`
+- [51396646217](https://github.com/medinacaj/SonoPDF/actions/runs/51396646217) success | SHA `cbdd741b8cdc9775f1d9fba81d697d41e60ced68`
 - [51126787390](https://github.com/medinacaj/SonoPDF/actions/runs/51126787390) success | SHA `f3f872d8ec2cef40a0b4191270dafe75ef8b3b1f`
 - [50886238900](https://github.com/medinacaj/SonoPDF/actions/runs/50886238900) success | SHA `70883936c2c8cf43eeab1a9f1056ae2bb0bc7bea`
 - [50646587484](https://github.com/medinacaj/SonoPDF/actions/runs/50646587484) success | SHA `a04ec9fb7fa949c18a3df2d816f7a5af528e8ac5`
@@ -25,7 +26,6 @@
 - [50107628537](https://github.com/medinacaj/SonoPDF/actions/runs/50107628537) success | SHA `eaa6d1d4de476b09c8d63bced37706b183e4fe54`
 - [49892176360](https://github.com/medinacaj/SonoPDF/actions/runs/49892176360) success | SHA `7e4644a0a2105f966b241c56b27343387449e4d6`
 - [49721752756](https://github.com/medinacaj/SonoPDF/actions/runs/49721752756) success | SHA `ad8008820171f124d44186fec5ad7bdfb7354bbf`
-- [49493720711](https://github.com/medinacaj/SonoPDF/actions/runs/49493720711) success | SHA `07a88ace628540e5e0848a79d3892cb5940a0777`
 
 ## Estado del entorno
 - **N/D: despliegue no verificado por GitHub Actions.**
