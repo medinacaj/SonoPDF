@@ -4,7 +4,7 @@ Aplicación web en español para escuchar documentos PDF desde móvil y ordenado
 
 **Web publicada:** https://medinacaj.github.io/SonoPDF/ (GitHub Pages desde `main`).
 
-> **Estado:** la migración del ZIP original está completa y verificada byte a byte. Pasan 32 pruebas de Node y las pruebas de Chromium con PDF local, y la CI de Pages está aprobada. Todavía falta QA manual con archivos reales variados, tecnología asistiva y dispositivos físicos (entre ellos, confirmar la voz en iPhone) antes de considerar completas la accesibilidad y la compatibilidad. El estado vigente está en [`docs/MEMORIA_OPERATIVA.md`](docs/MEMORIA_OPERATIVA.md).
+> **Estado:** la migración del ZIP original está completa y verificada byte a byte. Pasan 39 pruebas de Node y las pruebas de Chromium con PDF local, y la CI de Pages está aprobada. Todavía falta QA manual con archivos reales variados, tecnología asistiva y dispositivos físicos (entre ellos, confirmar la voz en iPhone) antes de considerar completas la accesibilidad y la compatibilidad. El estado vigente está en [`docs/MEMORIA_OPERATIVA.md`](docs/MEMORIA_OPERATIVA.md).
 
 ## Funciones
 
@@ -24,6 +24,7 @@ Añadidas después (detalle en [`docs/DECISIONES.md`](docs/DECISIONES.md)):
 - Modo oscuro automático, con botón luna/sol para elegirlo a mano.
 - Corrección para que la voz suene en iPhone/Safari.
 - Aviso accesible cuando no se puede guardar el progreso de lectura.
+- PDF en chino y japonés: fragmentos por frases completas y duración estimada realista.
 - Firma del autor en el pie, con enlace a LinkedIn.
 
 ## Ejecutar en local

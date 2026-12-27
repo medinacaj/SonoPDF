@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chunkText, SpeechPlayer } from '../dist/reader-core.mjs';
+import { chunkText, countWords, SpeechPlayer } from '../dist/reader-core.mjs';
 
 const chunks = [
   { text: 'Primera frase.', page: 1 },
@@ -58,6 +58,50 @@ test('chunking uses a sentence boundary before splitting the next sentence', () 
   assert.deepEqual(chunkText('Hola. Una frase que sigue después.', 14), [
     'Hola.', 'Una frase que', 'sigue después.',
   ]);
+});
+
+test('Chinese and Japanese fragments end at full-width sentence marks, not mid-sentence', () => {
+  assert.deepEqual(chunkText('阅读很有趣。你准备好了吗？我们开始吧！', 15), ['阅读很有趣。你准备好了吗？', '我们开始吧！']);
+  assert.deepEqual(chunkText('彼は「はい。」と言った。次の話です。', 14), ['彼は「はい。」と言った。', '次の話です。']);
+  const zh = '每一本书都是一次旅行，带我们去往未知的地方！'.repeat(40);
+  const result = chunkText(zh);
+  assert.ok(result.length > 1 && result.every(chunk => chunk.length <= 260 && chunk.endsWith('！')));
+  assert.equal(result.join(''), zh);
+});
+
+test('line breaks inside Chinese and Japanese text do not insert spaces, other scripts keep them', () => {
+  assert.deepEqual(chunkText('去往未\n知的地方，\n你好'), ['去往未知的地方，你好']);
+  assert.deepEqual(chunkText('Hola\nmundo 中文\nfin'), ['Hola mundo 中文 fin']);
+});
+
+test('Arabic and Hindi sentence marks are sentence boundaries', () => {
+  assert.deepEqual(chunkText('هل أنت مستعد؟ نعم أنا هنا', 20), ['هل أنت مستعد؟', 'نعم أنا هنا']);
+  assert.deepEqual(chunkText('यह किताब है। वह घर है', 18), ['यह किताब है।', 'वह घर है']);
+});
+
+test('a forced cut never splits an emoji or a rare ideograph in half', () => {
+  for (const input of [`a${'😀'.repeat(300)}`, `中${'𠮷'.repeat(300)}`]) {
+    const result = chunkText(input);
+    assert.ok(result.every(chunk => chunk.length <= 260 && !/\p{Surrogate}/u.test(chunk)));
+    assert.equal(result.join(''), input);
+  }
+});
+
+test('word count keeps the whitespace rule and counts words in scripts without spaces', () => {
+  assert.equal(countWords(''), 0);
+  assert.equal(countWords('  Hola, mundo — ¿qué\ntal?  '), 5);
+  assert.equal(countWords('Python 很好。'), 2);
+  const text = '每一本书都是一次旅行，\n带我们去往未知的地方！'.repeat(20);
+  const words = countWords(text);
+  assert.ok(words > 150 && words < 440, `unexpected word count ${words}`);
+});
+
+test('word count falls back to an estimate without Intl.Segmenter', () => {
+  const { Segmenter } = Intl;
+  try {
+    Intl.Segmenter = undefined;
+    assert.equal(countWords('你好世界。 Hola'), 3);
+  } finally { Intl.Segmenter = Segmenter; }
 });
 
 test('invalid chunk size is rejected instead of looping', () => {

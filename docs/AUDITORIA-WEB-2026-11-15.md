@@ -10,7 +10,10 @@ SonoPDF procesa archivos PDF en el navegador mediante PDF.js; los documentos **n
 | Límite 30 MB y extensión .pdf | Verificado con tests de módulo | `dist/pdf-loader.mjs` y suite Node |
 | Responsive 320–1280 px | Verificado en Chromium | Sin desbordamiento horizontal |
 | Audio, voz, velocidad y lector de pantalla | Parcial | Lógica cubierta en tests; voces y lector asistivo requieren dispositivo real |
-| Contraste, navegación, PDFs protegidos, grandes, múltiples idiomas | Pendiente QA manual | No se afirman resultados no probados |
+| PDF protegido, permisos restringidos, cercano a 30 MB y con 400 páginas | Verificado en Chromium (27/12/2026) | `tests/browser-privacy.py` con archivos generados; falta probar con PDF reales autorizados |
+| PDF en chino y japonés | Corregido y verificado (27/12/2026) | Fragmentos por frases y duración estimada; `tests/reader-core.test.mjs` y `tests/browser-privacy.py` (chino). Voz real sin probar |
+| PDF en coreano, árabe y otros idiomas | Pendiente | Los signos árabes e hindis solo se han probado como texto, no con un PDF |
+| Contraste y navegación | Pendiente QA manual | No se afirman resultados no probados |
 | Privacidad de PDF local | Verificado en prueba de red | Sin subida a servidores desde el flujo probado; servicio de voz externo no descartado |
 | Backend, registro, cuentas, comercio | No aplicable | Herramienta estática no transaccional |
 | Seguridad de rama principal | Pendiente de configuración GitHub | El indicador `protected:false` no es protección efectiva |
