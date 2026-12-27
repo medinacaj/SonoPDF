@@ -5,12 +5,14 @@ on:
     paths:
       - 'dist/**'
       - 'tests/browser-privacy.py'
+      - 'tests/fixtures/**'
       - '.github/workflows/browser-qa.yml'
   pull_request:
     branches: [main]
     paths:
       - 'dist/**'
       - 'tests/browser-privacy.py'
+      - 'tests/fixtures/**'
       - '.github/workflows/browser-qa.yml'
   workflow_dispatch:
 permissions:

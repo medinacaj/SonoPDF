@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 
 // Every expectation names user-visible corruption or a rejected invalid file.
 // The fixture builds an actual PDF, so the parser integration uses no mocks.
@@ -110,4 +111,10 @@ test('password-protected files reject promptly with a Spanish protection message
   assert.equal(typeof loader.readPdf, 'function');
   const file = new File([Buffer.from(protectedPdf, 'base64')], 'protegido.pdf');
   await assert.rejects(loader.readPdf(file), /protegido|contraseña/i);
+});
+
+test('owner-restricted files that open without a password are still read', async () => {
+  const bytes = await readFile(new URL('./fixtures/permisos-restringidos.pdf', import.meta.url));
+  const result = await loader.readPdf(new File([bytes], 'permisos.pdf'));
+  assert.deepEqual(result.pages, ['Solo permisos restringidos.']);
 });

@@ -1,7 +1,29 @@
+// Chinese and Japanese are written without spaces between words or sentences.
+const CJK = '\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\u30fc';
+const CJK_LINE_BREAK = new RegExp(`([${CJK}\\u3001-\\u303f\\uff01-\\uff65])[^\\S\\n]*\\n\\s*(?=[${CJK}\\u3001-\\u303f\\uff01-\\uff65])`, 'gu');
+const CJK_RUN = new RegExp(`[${CJK}]+`, 'gu');
+// Full-width marks end a sentence by themselves; the others need a following space.
+const SENTENCE_END = /[.!?…;:؟؛۔।]["'»”’)]*(?=\s)|[。！？；：｡]["'»”’)」』）】》〉]*/gu;
+
+/** Words in a text. Scripts without spaces are segmented, or estimated at two characters per word. */
+export function countWords(text) {
+  let segmenter;
+  let total = 0;
+  const rest = String(text ?? '').replace(CJK_LINE_BREAK, '$1').replace(CJK_RUN, run => {
+    if (segmenter === undefined) segmenter = globalThis.Intl?.Segmenter ? new Intl.Segmenter('zh', { granularity: 'word' }) : null;
+    if (segmenter) { for (const part of segmenter.segment(run)) if (part.isWordLike) total++; }
+    else total += Math.ceil(run.length / 2);
+    return ' ';
+  });
+  const words = rest.match(/\S+/gu) ?? [];
+  // Punctuation left alone once its run is removed is not a word.
+  return total + (total ? words.filter(word => /[\p{L}\p{N}]/u.test(word)) : words).length;
+}
+
 /** Split normalized text at sentence/word boundaries, with a hard length limit. */
 export function chunkText(text, max = 260) {
   if (!Number.isInteger(max) || max < 1) throw new RangeError('El tamaño del fragmento debe ser un entero positivo.');
-  const normalized = String(text ?? '').replace(/\s+/gu, ' ').trim();
+  const normalized = String(text ?? '').replace(CJK_LINE_BREAK, '$1').replace(/\s+/gu, ' ').trim();
   const result = [];
   let offset = 0;
   while (offset < normalized.length) {
@@ -11,12 +33,16 @@ export function chunkText(text, max = 260) {
     }
     const window = normalized.slice(offset, offset + max + 1);
     let end = 0;
-    for (const match of window.matchAll(/[.!?…;:]["'»”’)]*(?=\s)/gu)) {
+    for (const match of window.matchAll(SENTENCE_END)) {
       const boundary = match.index + match[0].length;
       if (boundary <= max) end = boundary;
     }
     if (!end) end = window.lastIndexOf(' ', max);
-    if (end <= 0) end = max;
+    if (end <= 0) {
+      end = max;
+      // Never cut a character stored as two UTF-16 units (emoji, rare ideographs).
+      if (end > 1 && normalized.codePointAt(offset + end - 1) > 0xffff) end--;
+    }
     result.push(normalized.slice(offset, offset + end).trim());
     offset += end;
     if (normalized[offset] === ' ') offset++;

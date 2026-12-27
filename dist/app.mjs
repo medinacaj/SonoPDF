@@ -1,4 +1,4 @@
-import { chunkText, SpeechPlayer } from './reader-core.mjs';
+import { chunkText, countWords, SpeechPlayer } from './reader-core.mjs';
 import { readPdf, validatePdf } from './pdf-loader.mjs';
 
 const $ = id => document.getElementById(id);
@@ -206,7 +206,7 @@ function openDocument({ name, pages, fingerprint, isDemo = false }) {
   const offsets = [];
   let totalChars = 0;
   for (const chunk of chunks) { offsets.push(totalChars); totalChars += chunk.text.length + 1; }
-  currentDoc = { name, pages, fingerprint, isDemo, chunks, offsets, totalChars, wordCount:pages.join(' ').trim().split(/\s+/u).filter(Boolean).length };
+  currentDoc = { name, pages, fingerprint, isDemo, chunks, offsets, totalChars, wordCount:countWords(pages.join('\n')) };
   renderedPage = -1;
   document.body.classList.add('has-doc');
   $('empty-state').hidden = true;

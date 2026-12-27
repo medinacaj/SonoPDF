@@ -7,6 +7,49 @@ from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8765/"
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+CHINESE = "每一本书都是一次旅行，带我们去往未知的地方！" * 20
+
+def assemble(objects: list[bytes]) -> bytes:
+    data = b"%PDF-1.7\n"
+    offsets = []
+    for idx, obj in enumerate(objects, start=1):
+        offsets.append(len(data))
+        data += b"%d 0 obj\n" % idx + obj + b"\nendobj\n"
+    xref = len(data)
+    data += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1)
+    data += b"".join(b"%010d 00000 n \n" % offset for offset in offsets)
+    return data + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF" % (len(objects) + 1, xref)
+
+def stream(content: bytes) -> bytes:
+    return b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream"
+
+def chinese_document() -> bytes:
+    """Chinese text in a predefined encoding: PDF.js needs the bundled cMaps to read it."""
+    lines = [CHINESE[i:i + 38] for i in range(0, len(CHINESE), 38)]
+    text = "BT /F1 12 Tf 18 TL 60 740 Td " + " T* ".join(f"<{line.encode('utf-16-be').hex()}> Tj" for line in lines) + " ET"
+    return assemble([
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Count 1 /Kids [4 0 R] >>",
+        b"<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UCS2-H /DescendantFonts [6 0 R] >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>",
+        stream(text.encode("ascii")),
+        b"<< /Type /Font /Subtype /CIDFontType0 /BaseFont /STSong-Light /DW 1000 /CIDSystemInfo << /Registry (Adobe) /Ordering (GB1) /Supplement 2 >> >>",
+    ])
+
+def large_document(pages: int, size: int) -> bytes:
+    """Many pages plus an unused attachment-like stream that brings the file up to the given size."""
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Count %d /Kids [" % pages + b" ".join(b"%d 0 R" % (5 + i * 2) for i in range(pages)) + b"] >>",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        stream(b"0" * size),
+    ]
+    for number in range(1, pages + 1):
+        objects.append(b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R >>" % (len(objects) + 2))
+        objects.append(stream(b"BT /F1 12 Tf 60 700 Td (Pagina numero %d del documento grande.) Tj ET" % number))
+    return assemble(objects)
+
 def document(text: str) -> bytes:
     stream = f"BT /F1 12 Tf 60 700 Td ({text}) Tj ET" if text is not None else "0.9 g 70 650 150 40 re f"
     objects = [
@@ -82,9 +125,45 @@ with sync_playwright() as p:
         assert "vacío" in page.locator("#message.error").inner_text()
         assert page.locator("#document-name").inner_text() == "pagina-sin-texto.pdf"
 
+        # A password-protected PDF is refused with its reason, keeping the open document.
+        page.locator("#file-input").set_input_files(str(FIXTURES / "con-contrasena.pdf"))
+        page.wait_for_function("document.querySelector('#message.error')?.textContent.includes('contraseña')", timeout=30000)
+        assert page.locator("#document-name").inner_text() == "pagina-sin-texto.pdf"
+
+        # Restricted permissions alone (no opening password) do not prevent reading.
+        page.locator("#file-input").set_input_files(str(FIXTURES / "permisos-restringidos.pdf"))
+        page.wait_for_function("document.querySelector('#reading-text').textContent.includes('Solo permisos restringidos.')", timeout=30000)
+
+        # Chinese has no spaces: fragments end at sentence marks and the duration is realistic.
+        chinese = Path(tmp) / "chino.pdf"
+        chinese.write_bytes(chinese_document())
+        page.locator("#file-input").set_input_files(str(chinese))
+        page.wait_for_function("document.querySelector('#document-name').textContent === 'chino.pdf'", timeout=30000)
+        fragments = page.locator(".reading-chunk").all_text_contents()
+        assert "".join(fragments) == CHINESE, fragments
+        assert len(fragments) > 1 and all(fragment.endswith("！") for fragment in fragments), fragments
+        minutes, seconds = page.locator("#progress-label").inner_text().split(" / ")[1].split(":")
+        assert int(minutes) * 60 + int(seconds) > 60, (minutes, seconds)
+
+        # Close to the 30 MB limit and with many pages: first and last pages are readable.
+        large = Path(tmp) / "grande.pdf"
+        large.write_bytes(large_document(400, 29 * 1024 * 1024))
+        assert 29 * 1024 * 1024 < large.stat().st_size <= 30 * 1024 * 1024
+        page.locator("#file-input").set_input_files(str(large))
+        page.wait_for_function("document.querySelector('#document-name').textContent === 'grande.pdf'", timeout=60000)
+        assert "Pagina numero 1 del" in page.locator("#reading-text").inner_text()
+        page.locator("#page-select").select_option("399")
+        assert "Pagina numero 400 del" in page.locator("#reading-text").inner_text()
+
+        oversized = Path(tmp) / "excesivo.pdf"
+        oversized.write_bytes(large_document(1, 30 * 1024 * 1024))
+        page.locator("#file-input").set_input_files(str(oversized))
+        page.wait_for_function("document.querySelector('#message.error')?.textContent.includes('30 MB')", timeout=30000)
+        assert page.locator("#document-name").inner_text() == "grande.pdf"
+
     # PDF bytes stay in browser memory: network requests may load only app assets.
     escaped = [url for url in requests if urlparse(url).netloc != urlparse(BASE).netloc]
     assert not escaped, ("third-party requests", escaped)
     assert not any("prueba-local.pdf" in url for url in requests)
-    print("SonoPDF: local PDF, privacy boundary, help controls and 320–1280 px validated")
+    print("SonoPDF: local, protected, Chinese and large PDFs, privacy boundary, help controls and 320–1280 px validated")
     browser.close()
